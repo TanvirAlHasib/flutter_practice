@@ -15,7 +15,15 @@ class myApp extends StatelessWidget{
   }
 }
 
-class homePage extends StatelessWidget{
+class homePage extends StatefulWidget{
+  @override
+  State<StatefulWidget> createState() {
+    return homeState();
+  }
+}
+
+class homeState extends State<homePage>{
+  int count = 0;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -32,9 +40,13 @@ class homePage extends StatelessWidget{
         ],
       ),
       body: Center(
-        child: Text("Hello, world", style: TextStyle(fontSize: 23)),
+        child: Text("$count", style: TextStyle(fontSize: 23)),
       ),
+      floatingActionButton: FloatingActionButton(onPressed: (){
+        setState(() {
+          count++;
+        });
+      }, child: Icon(Icons.add),),
     );
   }
-
 }
