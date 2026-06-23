@@ -15,14 +15,7 @@ class myApp extends StatelessWidget{
   }
 }
 
-class homePage extends StatefulWidget{
-  @override
-  State<StatefulWidget> createState() {
-    return homeState();
-  }
-}
-
-class homeState extends State<homePage>{
+class homePage extends StatelessWidget{
   int count = 0;
   @override
   Widget build(BuildContext context) {
@@ -40,13 +33,25 @@ class homeState extends State<homePage>{
         ],
       ),
       body: Center(
-        child: Text("$count", style: TextStyle(fontSize: 23)),
+        child: StatefulBuilder(
+          builder: (context, setState) {
+            return Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Text("$count",
+                  style: TextStyle(fontSize: 25, color: Colors.black54),
+                ),
+                ElevatedButton(onPressed: (){
+                  setState((){
+                    count++;
+                  });
+                }, child: Icon(Icons.add))
+              ],
+            );
+          }
+        )
       ),
-      floatingActionButton: FloatingActionButton(onPressed: (){
-        setState(() {
-          count++;
-        });
-      }, child: Icon(Icons.add),),
     );
   }
 }
